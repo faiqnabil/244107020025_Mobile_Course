@@ -1,0 +1,45 @@
+name: Security CI (Week 15)
+
+on:
+  push:
+    paths:
+      - '15-week-15-secure-mobile-development/**'
+  pull_request:
+    paths:
+      - '15-week-15-secure-mobile-development/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 15-week-15-secure-mobile-development
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Resolve dependencies
+        run: flutter pub get
+      - name: Format check
+        run: dart format --output=none --set-exit-if-changed .
+      - name: Static analysis
+        run: flutter analyze --fatal-infos
+      - name: Unit and widget tests (includes pinning negative test)
+        run: flutter test
+      - name: Dependency audit (informational)
+        run: flutter pub outdated
+      - name: Secret pattern scan
+        shell: bash
+        run: |
+          if grep -RIn --exclude-dir=build --exclude-dir=.dart_tool --exclude-dir=.git \
+            -E "(api[_-]?key|secret|password)\s*[:=]\s*['\"][^'\"]{8,}['\"]" lib; then
+            echo "::error::Kemungkinan secret hardcoded ditemukan di lib/"
+            exit 1
+          fi
+          echo "Tidak ada secret hardcoded yang terdeteksi."

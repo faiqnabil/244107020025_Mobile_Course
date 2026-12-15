@@ -1,0 +1,10 @@
+﻿
+package: name='id.polinema.jti.secure_campus_notes' versionCode='1' versionName='1.0.0' platformBuildVersionName='16' 
+platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'24'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='id.polinema.jti.secure_campus_notes.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+launchable-activity: name='id.polinema.jti.secure_campus_notes.MainActivity'  label='' icon=''
+
+

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Tolak seluruh HTTP cleartext untuk semua domain. -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <!-- Hanya CA sistem; CA yang dipasang pengguna tidak dipercaya. -->
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
