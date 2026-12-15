@@ -1,71 +1,141 @@
-# CI/CD Automation – Week 13
+# Minggu 13 — CI/CD Automation
 
-## 🎯 Objective
-Create a GitHub Actions workflow that automates the **format**, **static analysis**, **testing**, and **building** of a Flutter project, and publishes the generated **APK** and **AAB** as artifacts.
-
----
-
-## 📋 Prerequisites
-- A Flutter project located at the repository root.
-- GitHub repository with **Actions** enabled.
-- (Optional) A keystore for signing releases. Store it as a Base64‑encoded secret `KEYSTORE_BASE64` and its password as `KEYSTORE_PASSWORD`.
+Praktikum **CI/CD Automation** untuk proyek Flutter `week_13_ci_cd_automation`.
+Pipeline GitHub Actions menjalankan pemeriksaan format, analisis statis, pengujian,
+serta build Android (APK dan AAB) secara otomatis, lalu menyimpan kedua artefak
+sebagai artifact workflow.
 
 ---
 
-## 🛠️ Workflow Overview (`.github/workflows/flutter-ci.yml`)
-| Step | Description |
-|------|-------------|
-| **Checkout** | Pull the repository code. |
-| **Flutter Setup** | Install the stable Flutter SDK via `subosito/flutter-action`. |
-| **Signing Setup** | Decode `KEYSTORE_BASE64` to `keystore.jks` (placeholder) and create `android/key.properties` with the password. |
-| **Dependencies** | `flutter pub get`. |
-| **Versioning** | If triggered by a tag, update `pubspec.yaml` with the tag version and a build number. |
-| **Formatting** | `dart format --output=none --set-exit-if-changed .` (fails the job on format violations). |
-| **Static Analysis** | `flutter analyze --fatal-infos`. |
-| **Tests** | `flutter test --coverage`. |
-| **Build APK & AAB** | `flutter build apk --release` and `flutter build appbundle --release`. |
-| **Upload Artifacts** | Store `app-release.apk` and `app-release.aab` as GitHub Artifacts (7‑day retention). |
-| **Draft Release** | Create a draft GitHub release (`v<run_number>`). |
+## 🎯 Tujuan Pembelajaran
+
+- Menjelaskan alur CI/CD dari commit hingga artefak aplikasi.
+- Membuat workflow untuk format, analisis, test, dan build Android.
+- Menyimpan APK/AAB sebagai artefak yang dapat ditinjau.
+- Menggunakan versioning dan memahami batasan penyimpanan secret.
 
 ---
 
-## 🚀 How to Run
-1. **Commit & push** the workflow file to the `main` branch.
-2. Open the **Actions** tab on GitHub – the `Flutter CI` workflow will run automatically on pushes, pull‑requests, and manual dispatches.
-3. Verify each step; any failure (format, analysis, or tests) will mark the job as failed.
-4. After a successful run, download the generated APK/AAB from the **Artifacts** section.
+## ✨ Aplikasi Contoh
+
+Aplikasi **Release Checklist** menampilkan empat tahapan pipeline CI
+(format, analisis statis, pengujian, build artefak). Pengguna dapat mencentang
+setiap tahapan; status berubah menjadi siap rilis ketika keempatnya selesai.
+
+- `lib/main.dart` — UI aplikasi dan tampilan versi `1.1.0+2`.
+- `lib/release_checklist.dart` — model daftar kesiapan rilis yang dapat diuji.
+- `test/release_checklist_test.dart` — unit test model.
+- `test/widget_test.dart` — widget test tampilan dan interaksi.
 
 ---
 
-## 🔑 Secrets & Security
-- `KEYSTORE_BASE64` – Base64‑encoded keystore file (optional, required for signed releases).
-- `KEYSTORE_PASSWORD` – Password for the keystore.
-- `GITHUB_TOKEN` – Automatically provided; used for creating draft releases.
+## 🛠️ Workflow CI/CD
 
-> **Important:** Never log secret values; the workflow only writes them to files used by the build process.
+Workflow sesuai modul berada di `.github/workflows/flutter-ci.yml` pada folder
+proyek ini. Karena repositori ini berbentuk monorepo per minggu, salinan aktif
+yang dipakai GitHub Actions berada di root repositori
+`.github/workflows/flutter-ci.yml` dengan `working-directory:
+13-week-13-ci-cd-automation`.
+
+Alur job `test-and-build` pada `ubuntu-latest`:
+
+| Tahap | Perintah / Action | Kegunaan |
+| --- | --- | --- |
+| Checkout | `actions/checkout@v4` | Mengambil source code commit. |
+| Flutter | `subosito/flutter-action@v2` (stable, cache) | Menyiapkan Flutter SDK. |
+| Dependencies | `flutter pub get` | Mengunduh dependensi. |
+| Versioning tag | validasi semver `vX.Y.Z`, set `version: X.Y.Z+<run_number>` | Menyelaraskan versi build dengan tag rilis. |
+| Format | `dart format --output=none --set-exit-if-changed .` | Gagal jika ada file tidak terformat. |
+| Analisis | `flutter analyze --fatal-infos` | Gagal jika ada error, warning, atau info analyzer. |
+| Test | `flutter test --coverage` | Menjalankan unit/widget test dan menghasilkan coverage. |
+| Build APK | `flutter build apk --release` | Menghasilkan APK release untuk instalasi/uji internal. |
+| Build AAB | `flutter build appbundle --release` | Menghasilkan AAB untuk alur Google Play. |
+| Artifact | `actions/upload-artifact@v4` | Menyimpan APK dan AAB (`android-builds`, retensi 7 hari, gagal jika file tidak ada). |
+| Draft release | `gh release create ... --draft` | Hanya pada push tag `v*` setelah build lulus; butuh `contents: write` pada job terpisah. |
+
+Trigger: `push` ke `main`, push tag `v*`, `pull_request` ke `main`, dan
+`workflow_dispatch`. Permission default dibatasi ke `contents: read`; hanya job
+`release` yang mendapat `contents: write` dan hanya berjalan pada tag `v*`.
+`concurrency` membatalkan run lama pada ref yang sama.
 
 ---
 
-## 📦 Versioning
-- The workflow detects a tag push (`refs/tags/vX.Y.Z`).
-- It updates `pubspec.yaml` with `version: X.Y.Z+<run_number>`.
-- Tag name is also used for the draft release name.
+## 🚀 Menjalankan Lokal
+
+Dari folder `13-week-13-ci-cd-automation`:
+
+```bash
+flutter pub get
+dart format --output=none --set-exit-if-changed .
+flutter analyze --fatal-infos
+flutter test --coverage
+flutter build apk --release
+flutter build appbundle --release
+```
+
+Artefak lokal:
+
+- `build/app/outputs/flutter-apk/app-release.apk`
+- `build/app/outputs/bundle/release/app-release.aab`
 
 ---
 
-## 📋 Checklist after a Run
-- [ ] All steps passed (format, analyze, tests, builds).
-- [ ] APK and AAB artifacts are available for download.
-- [ ] Draft release created with correct tag.
-- [ ] Document the version, tests executed, and any security considerations.
+## 🔢 Versioning
+
+- Versi sebelumnya: `1.0.0+1` (template awal).
+- Versi saat ini: `1.1.0+2` — perubahan minor (fitur Release Checklist dan
+  pipeline CI/CD), build number dinaikkan untuk artefak baru.
+- Versi berikutnya yang direncanakan: `1.1.1+3` (patch, tag rencana
+  `v1.1.1`). Build number selalu dinaikkan untuk setiap unggahan/artefak baru.
+- Tag rilis yang disarankan: `v1.1.0`, dibuat pada commit yang telah lolos
+  pemeriksaan CI.
 
 ---
 
-## 🧐 Reflection Questions
-- **What issues were caught automatically before merging?**
-- **What information would you need to investigate a failed build?**
-- **Which parts of the release still need manual approval or review?**
+## 🔐 Keamanan
+
+- Job CI hanya memakai permission `contents: read`; hanya job `release` pada tag
+  `v*` yang memakai `contents: write`. Tidak ada secret di repository.
+- Tidak ada keystore, password, token, atau konfigurasi signing yang di-commit.
+- `--dart-define` bukan tempat menyimpan secret karena nilainya dapat diekstrak
+  dari aplikasi klien.
+- Build lokal/CI saat ini masih memakai **debug signing key** dari template
+  Flutter. Untuk rilis bertanda tangan, siapkan keystore release di luar repo,
+  simpan sebagai GitHub Actions Secrets, dan injeksikan hanya pada workflow
+  rilis yang dibatasi (bukan pada workflow pull request).
 
 ---
 
-*This README was generated as part of the CI/CD automation practicum for week 13 of the Mobile Development course.*
+## 📋 Tugas & Bukti
+
+Lihat [`docs/pipeline-report.md`](docs/pipeline-report.md) untuk dokumentasi
+versi, pemeriksaan yang dijalankan, status eksekusi workflow, serta risiko
+keamanan yang masih perlu ditangani. Detail mentah tersimpan di
+[`docs/evidence/pipeline-manifest.txt`](docs/evidence/pipeline-manifest.txt).
+
+Ringkasan verifikasi lokal 2026-12-16:
+
+- `dart format --output=none --set-exit-if-changed .` — 4 file, 0 berubah.
+- `flutter analyze --fatal-infos` — `No issues found!`.
+- `flutter test --coverage` — 4 test lulus.
+- `flutter build apk --release` — sukses, 43,4 MB, SHA-256
+  `D0597577D64475CD37C4E02A5F59A8C24CDC2F871BFFCD7F6E00737CB3895754`.
+- `flutter build appbundle --release` — sukses, 43,3 MB, SHA-256
+  `DD695B90B5E475F4B9F8BEADFDEF660AEE1673428170712DE80268C551376266`.
+- Run GitHub Actions remote belum dilakukan dari lingkungan ini; tidak ada
+  bukti/tangkapan layar yang dibuat-buat.
+
+---
+
+## 🧐 Refleksi
+
+- **Masalah apa yang ditemukan otomatis sebelum perubahan di-merge?**
+  Format yang tidak konsisten, issue analyzer (termasuk level info), kegagalan
+  unit/widget test, serta kegagalan build release APK/AAB.
+- **Informasi apa yang dibutuhkan untuk menyelidiki build yang gagal?**
+  Commit/tag yang memicu run, log step yang gagal, versi Flutter/Dart, isi
+  `pubspec.lock`, laporan coverage/test, dan artifact/diagnostic dari run.
+- **Bagian mana yang masih perlu persetujuan manual sebelum rilis?**
+  Penandatanganan release dengan keystore produksi, peninjauan izin aplikasi,
+  pengujian pada perangkat fisik, pengecekan kebijakan Play Store, serta review
+  perubahan sebelum merge/rilis.

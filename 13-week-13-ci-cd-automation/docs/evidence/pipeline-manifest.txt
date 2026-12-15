@@ -1,0 +1,82 @@
+Week 13 CI/CD Pipeline Manifest
+===============================
+Generated: 2026-12-16 (lokal, Windows)
+Project folder: D:\mobile\13-week-13-ci-cd-automation
+Package/app: week_13_ci_cd_automation
+Application ID Android: id.polinema.jti.week_13_ci_cd_automation
+Version: 1.1.0+2 (versionName 1.1.0, versionCode 2)
+Versi berikutnya (rencana): 1.1.1+3 (tag v1.1.1)
+
+Git
+---
+Commit dasar (HEAD): 48185554eebdd43892e7b6f5e0869f3b62168b33 (short: 4818555)
+Branch: main
+Catatan: perubahan Minggu 13 (workflow, aplikasi modul, tes, dokumentasi) masih
+berada di working tree dan belum di-commit saat verifikasi lokal dijalankan.
+
+Workflow
+--------
+Workflow aktif monorepo: .github/workflows/flutter-ci.yml
+Salinan modul: 13-week-13-ci-cd-automation/.github/workflows/flutter-ci.yml
+Trigger: push branches [main] + tags ['v*'], pull_request [main], workflow_dispatch
+Permissions: workflow contents: read; job release contents: write (tag v* saja)
+Steps CI: pub get -> versioning tag -> dart format check -> flutter analyze
+          --fatal-infos -> flutter test --coverage -> build apk --release ->
+          build appbundle --release -> upload-artifact@v4 (android-builds,
+          retention-days 7, if-no-files-found: error)
+
+Hasil pemeriksaan lokal yang benar-benar dijalankan (2026-12-16)
+----------------------------------------------------------------
+1. flutter pub get
+   -> Got dependencies! (sukses)
+2. dart format --output=none --set-exit-if-changed .
+   -> Formatted 4 files (0 changed) in 0.04 seconds (exit 0)
+3. flutter analyze --fatal-infos
+   -> Analyzing 13-week-13-ci-cd-automation... No issues found! (ran in 94.7s, exit 0)
+4. flutter test --coverage
+   -> +4: All tests passed! (exit 0)
+   Rincian:
+   - test/release_checklist_test.dart: 2 test lulus
+   - test/widget_test.dart: 2 test lulus
+5. flutter build apk --release
+   -> Built build\app\outputs\flutter-apk\app-release.apk (43.4MB)
+      dalam 535.7 detik (build bersih setelah flutter clean), exit 0
+6. flutter build appbundle --release
+   -> Built build\app\outputs\bundle\release\app-release.aab (43.3MB)
+      dalam 22.0 detik (incremental setelah APK), exit 0
+
+Artefak
+--------
+APK:
+  Path: build\app\outputs\flutter-apk\app-release.apk
+  Ukuran: 45.479.964 byte (43.4 MB)
+  SHA-256: D0597577D64475CD37C4E02A5F59A8C24CDC2F871BFFCD7F6E00737CB3895754
+  Status: sukses; berisi libflutter.so dan libapp.so (arm64-v8a, armeabi-v7a, x86_64)
+AAB:
+  Path: build\app\outputs\bundle\release\app-release.aab
+  Ukuran: 45.382.286 byte (43.3 MB)
+  SHA-256: DD695B90B5E475F4B9F8BEADFDEF660AEE1673428170712DE80268C551376266
+  Status: sukses; berisi libflutter.so, libapp.so, dan debug symbols (.sym) untuk 3 ABI
+Signing: fallback signing debug (signingConfigs.getByName("debug")) karena
+         android/key.properties dan keystore release tidak tersedia
+Catatan: artefak build tidak di-commit (diabaikan .gitignore) dan TIDAK diunggah
+         ke Google Play Console/distribusi mana pun.
+
+Toolchain
+---------
+Flutter 3.47.2 (stable), Dart 3.13.2, Java OpenJDK 25.0.2 (Android Studio JBR)
+Android Gradle Plugin 9.1.0, Gradle 9.3.1, compileSdk/targetSdk dari Flutter
+flutter_lints 6.0.0; tidak ada dependency eksternal selain Flutter SDK.
+
+Keterbatasan / tidak dilakukan (tidak ada bukti palsu)
+-------------------------------------------------------
+- GitHub Actions remote run BELUM dilakukan: tidak ada push/otentikasi ke GitHub
+  Actions dari lingkungan ini. Tidak ada tangkapan layar tab Actions yang dibuat;
+  folder screenshots/ tetap hanya berisi .gitkeep.
+- Signing release belum dikonfigurasi: android/app/build.gradle.kts memakai
+  signingConfigs.getByName("debug"); artefak TIDAK layak diunggah ke Play Store.
+- Verifikasi instalasi pada perangkat Android fisik/emulator dan unggah ke
+  Google Play Console TIDAK dilakukan.
+- Catatan lingkungan: build Gradle Windows sempat gagal saat direktori build
+  dipakai bersamaan; build ulang dilakukan setelah flutter clean secara
+  berurutan tanpa proses Gradle paralel.
