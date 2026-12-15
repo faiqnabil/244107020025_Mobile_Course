@@ -65,32 +65,37 @@ Catatan: artefak build tidak di-commit (diabaikan .gitignore) dan TIDAK diunggah
 
 Eksekusi remote GitHub Actions
 ------------------------------
-Run sukses terverifikasi: 49624694351
-URL: https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49624694351
-Commit: 60f2f49
+Run sukses terverifikasi: 49626950885
+URL: https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49626950885
+Commit: eff70ef
 Event: push ke main
 Runner: ubuntu-latest, Flutter stable 3.50.3
 Hasil step:
-  - checkout, flutter setup, flutter pub get: success
+  - checkout, flutter setup: success
+  - Preinstall Android NDK dengan retry: success (attempt 1)
+  - flutter pub get: success
   - Set version from tag: skipped (bukan tag)
   - dart format --output=none --set-exit-if-changed .: success
       Formatted 4 files (0 changed) in 0.01 seconds.
   - flutter analyze --fatal-infos: success
-      No issues found! (ran in 9.0s)
+      No issues found! (ran in 6.7s)
   - flutter test --coverage: success (4 test)
   - flutter build apk --release: success
-      Built build/app/outputs/flutter-apk/app-release.apk (44.3MB), 168.9 detik
+      Built build/app/outputs/flutter-apk/app-release.apk (44.3MB), 115.6 detik
   - flutter build appbundle --release: success
-      Built build/app/outputs/bundle/release/app-release.aab (45.2MB), 8.1 detik
+      Built build/app/outputs/bundle/release/app-release.aab (45.2MB), 6.7 detik
   - actions/upload-artifact@v4: success
-      Artifact: android-builds (ID 16921056041)
-      Ukuran zip: 66.399.903 byte
-      SHA-256 zip: 930a351da6ef4280408680f2703fa5c3df8fe37d4d748863d86de8222a2780b8
-      Kedaluwarsa: 2026-12-22T19:18:11Z
-      URL: https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49624694351/artifacts/16921056041
+      Artifact: android-builds (ID 16922330501)
+      Ukuran zip: 66.399.909 byte
+      SHA-256 zip: e55d16910bdd48ded7070d27d5e6f16c61291ec31fc518f15961a60079380832
+      Kedaluwarsa: 2026-12-22T19:28:44Z
+      URL: https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49626950885/artifacts/16922330501
   - job release: skipped (hanya untuk tag v*)
 
 Run sukses sebelumnya:
+  49624694351, commit 60f2f49
+    Artifact android-builds ID 16921056041, zip 66.399.903 byte,
+    SHA-256 930a351da6ef4280408680f2703fa5c3df8fe37d4d748863d86de8222a2780b8.
   49622754078 attempt 2, commit beb30f58f3b2506022d69bdd9971638d5f42eaba
     Artifact android-builds ID 16920555975, zip 66.399.909 byte,
     SHA-256 b9cc8005c2c962e2a6a0a2e1eda937c6dea0eed3bd5ed26c545461e96abea9f1.
@@ -107,9 +112,14 @@ Riwayat kegagalan CI yang tertangkap dan diperbaiki:
     3.50.3 mensyaratkan Android Gradle Plugin minimum 9.1.1 (proyek 9.1.0).
     Diperbaiki di commit 70ba9a7: naikkan AGP ke 9.1.1 pada settings.gradle.kts.
   - Run 49621314857 (commit 70ba9a7): seluruh step test-and-build sukses.
-  - Run 49622754078 attempt 1 (commit beb30f5): build APK gagal sementara karena
-    unduhan NDK 28.2 dari server Google terputus (Premature EOF) di runner.
-    Rerun attempt 2 sukses tanpa perubahan kode (gangguan jaringan/runner).
+  - Run 49622754078 attempt 1 (commit beb30f5) dan run 49625727905 (commit
+    3e9f543): build APK gagal sementara karena unduhan NDK 28.2 dari server
+    Google terputus (Premature EOF) di runner. Workflow ditambah step preinstall
+    NDK 28.2 dengan retry 4x (commit a368c85).
+  - Run 49626328363 (commit a368c85): step preinstall NDK gagal karena shell
+    Actions memakai -o pipefail sehingga `yes` yang menerima SIGPIPE dianggap
+    error padahal sdkmanager sukses memasang NDK. Diperbaiki di commit eff70ef
+    dengan `set +o pipefail`; run 49626950885 sukses attempt 1.
 
 Toolchain
 ---------

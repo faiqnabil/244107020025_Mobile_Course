@@ -5,12 +5,11 @@ Pipeline GitHub Actions menjalankan pemeriksaan format, analisis statis, penguji
 serta build Android (APK dan AAB) secara otomatis, lalu menyimpan kedua artefak
 sebagai artifact workflow.
 
-**Status CI:** ✅ sukses pada run [`49624694351`](https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49624694351)
-(commit `60f2f49`, branch `main`, Flutter 3.50.3 di ubuntu-latest). Run
-[`49622754078`](https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49622754078)
-(attempt 2, commit `beb30f5`) dan
-[`49621314857`](https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49621314857)
-(commit `70ba9a7`) juga sukses. Lihat bukti lengkap di
+**Status CI:** ✅ sukses pada run [`49626950885`](https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49626950885)
+(commit `eff70ef`, branch `main`, Flutter 3.50.3 di ubuntu-latest). Workflow
+memasang Android NDK 28.2 lebih dulu dengan retry 4x agar tidak flaky. Run
+[`49624694351`](https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49624694351)
+(commit `60f2f49`) dan run sukses sebelumnya juga tercatat di
 [`docs/evidence/github-actions-run.txt`](docs/evidence/github-actions-run.txt).
 
 ---
