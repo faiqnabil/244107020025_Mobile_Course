@@ -6,7 +6,7 @@
 **Commit implementasi:** `e40ca8e` (di-amend sebelum push), dilanjutkan perbaikan CI `c5c798d` (material_ui) dan `70ba9a7` (AGP 9.1.1)  
 **Versi terverifikasi:** `1.1.0+2` (versionName `1.1.0`, versionCode `2`)  
 **Versi berikutnya:** `1.1.1+3` (tag rencana `v1.1.1`)  
-**Status:** pipeline tervalidasi **lokal dan remote GitHub Actions**. Run `49622754078` (attempt 2) pada commit dokumentasi `beb30f5` sukses seluruh step `test-and-build` dan berhasil mengunggah artifact `android-builds`.
+**Status:** pipeline tervalidasi **lokal dan remote GitHub Actions**. Run `49624694351` pada commit `60f2f49` sukses seluruh step `test-and-build` dan berhasil mengunggah artifact `android-builds`.
 
 ---
 
@@ -68,11 +68,11 @@ Semua perintah dijalankan dari `D:\mobile\13-week-13-ci-cd-automation` pada 2026
 - `test/widget_test.dart` (2 test): tampilan versi + empat tahap pemeriksaan CI, serta interaksi mencentang semua checklist hingga status "Siap rilis".
 
 ### Eksekusi remote GitHub Actions
-- **Run sukses terakhir (HEAD dokumentasi):** `49622754078` attempt 2 pada commit `beb30f58f3b2506022d69bdd9971638d5f42eaba`, event `push` ke `main`, runner `ubuntu-latest` dengan Flutter stable `3.50.3`.
-- **URL run:** https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49622754078
-- **Step `test-and-build`:** checkout, Flutter setup, `flutter pub get`, format (`0 changed`), analyze (`No issues found!`), test (4 lulus), build APK (`44.3MB`, 206.7 detik), build AAB (`45.2MB`, 7.5 detik), dan `upload-artifact@v4` semuanya **success**.
-- **Artifact:** `android-builds` (ID `16920555975`), ukuran zip 66.399.909 byte, SHA-256 `b9cc8005c2c962e2a6a0a2e1eda937c6dea0eed3bd5ed26c545461e96abea9f1`, kedaluwarsa 2026-12-22T19:12:46Z.
-- **Run sebelumnya:** `49621314857` pada commit `70ba9a7` juga sukses dengan artifact `android-builds` ID `16919740157` (SHA-256 `f00c46931a7b1b6a049685cc00fdd594aeed74e429fbe4f9aa6018187ad55d58`).
+- **Run sukses terverifikasi:** `49624694351` pada commit `60f2f49`, event `push` ke `main`, runner `ubuntu-latest` dengan Flutter stable `3.50.3`.
+- **URL run:** https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49624694351
+- **Step `test-and-build`:** checkout, Flutter setup, `flutter pub get`, format (`0 changed`), analyze (`No issues found!`), test (4 lulus), build APK (`44.3MB`, 168.9 detik), build AAB (`45.2MB`, 8.1 detik), dan `upload-artifact@v4` semuanya **success**.
+- **Artifact:** `android-builds` (ID `16921056041`), ukuran zip 66.399.903 byte, SHA-256 `930a351da6ef4280408680f2703fa5c3df8fe37d4d748863d86de8222a2780b8`, kedaluwarsa 2026-12-22T19:18:11Z.
+- **Run sukses sebelumnya:** `49622754078` attempt 2 pada `beb30f5` (artifact ID `16920555975`, SHA-256 `b9cc8005c2c962e2a6a0a2e1eda937c6dea0eed3bd5ed26c545461e96abea9f1`) dan `49621314857` pada `70ba9a7` (artifact ID `16919740157`, SHA-256 `f00c46931a7b1b6a049685cc00fdd594aeed74e429fbe4f9aa6018187ad55d58`).
 - **Kegagalan CI yang tertangkap dan diperbaiki:**
   1. Run `49615408948` (`e40ca8e`): `flutter analyze --fatal-infos` gagal karena `package:flutter/material.dart` deprecated pada Flutter 3.50.3. Diperbaiki di `c5c798d` dengan `material_ui: ^1.14.0`.
   2. Run `49617939499` (`c5c798d`): `flutter build apk --release` gagal karena Flutter 3.50.3 mensyaratkan AGP minimum 9.1.1 (proyek 9.1.0). Diperbaiki di `70ba9a7`.
@@ -100,7 +100,7 @@ Kedua artefak dibangun dengan `--release` dan diunggah oleh `actions/upload-arti
 - **Commit dasar yang diverifikasi:** `4818555`.
 - **Commit implementasi:** `e40ca8e` (proyek Flutter, workflow, tes, dokumentasi, `android/`).
 - **Commit perbaikan CI:** `c5c798d` (migrasi `material_ui`) dan `70ba9a7` (AGP 9.1.1), keduanya sudah di-push ke `origin/main`.
-- **Remote run sukses:** run `49622754078` attempt 2 pada commit `beb30f5`, artifact `android-builds` ID `16920555975` dapat diunduh sampai 2026-12-22; run `49621314857` pada `70ba9a7` juga sukses. Tautan, log ringkas, dan hash artefak tercatat di `docs/evidence/github-actions-run.txt`.
+- **Remote run sukses:** run `49624694351` pada commit `60f2f49`, artifact `android-builds` ID `16921056041` dapat diunduh sampai 2026-12-22; run `49622754078` attempt 2 (`beb30f5`) dan `49621314857` (`70ba9a7`) juga sukses. Tautan, log ringkas, dan hash artefak tercatat di `docs/evidence/github-actions-run.txt`.
 
 ### 3.4 Versi berikutnya, pemeriksaan, dan risiko keamanan
 - **Versi berikutnya:** `1.1.1+3` (patch, tag `v1.1.1`). Versi saat ini `1.1.0+2`.
@@ -132,7 +132,7 @@ Kedua artefak dibangun dengan `--release` dan diunggah oleh `actions/upload-arti
 ---
 
 ## 5. Langkah lanjutan
-1. Unduh artifact `android-builds` dari run `49622754078` (attempt 2) atau `49621314857` (tautan di `docs/evidence/github-actions-run.txt`) dan verifikasi isi APK/AAB.
+1. Unduh artifact `android-builds` dari run `49624694351` (atau `49622754078` attempt 2 / `49621314857`; tautan di `docs/evidence/github-actions-run.txt`) dan verifikasi isi APK/AAB.
 2. Siapkan keystore release di luar repo dan injeksikan melalui GitHub Actions Secrets hanya pada workflow rilis bertag.
 3. Aktifkan branch protection/tag protection, lalu buat tag `v1.1.1` pada commit yang lulus setelah versi dinaikkan ke `1.1.1+3`; push tag akan menjalankan job `release` (draft) untuk ditinjau manual.
 4. Lakukan uji instalasi pada perangkat Android non-produksi dan audit izin/kebijakan toko sebelum promosi ke Google Play.

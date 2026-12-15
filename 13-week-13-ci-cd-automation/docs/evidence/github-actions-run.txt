@@ -2,17 +2,17 @@ GitHub Actions Verification Evidence - Week 13 CI/CD Automation
 ===============================================================
 Repository : https://github.com/faiqnabil/244107020025_Mobile_Course
 Workflow   : Flutter CI (Week 13)
-Run ID     : 49622754078 (attempt 2)
-Run URL    : https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49622754078
-Commit     : beb30f58f3b2506022d69bdd9971638d5f42eaba
+Run ID     : 49624694351
+Run URL    : https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49624694351
+Commit     : 60f2f49
 Event      : push to main
 Status     : success
 Runner     : ubuntu-latest
 Flutter    : stable 3.50.3 (/opt/hostedtoolcache/flutter/stable-3.50.3-x64/flutter)
-Artifact   : android-builds (ID 16920555975)
-Artifact URL: https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49622754078/artifacts/16920555975
+Artifact   : android-builds (ID 16921056041)
+Artifact URL: https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49624694351/artifacts/16921056041
 
-Job test-and-build attempt 2 (success):
+Job test-and-build (success):
   1 Set up job                                         success
   2 Run actions/checkout@v4                            success
   3 Run subosito/flutter-action@v2                     success
@@ -21,20 +21,25 @@ Job test-and-build attempt 2 (success):
   6 Run dart format --output=none --set-exit-if-changed . success
       Formatted 4 files (0 changed) in 0.01 seconds.
   7 Run flutter analyze --fatal-infos                  success
-      No issues found! (ran in 7.7s)
+      No issues found! (ran in 9.0s)
   8 Run flutter test --coverage                        success (4 tests)
   9 Run flutter build apk --release                    success
-      Built build/app/outputs/flutter-apk/app-release.apk (44.3MB), 206.7s
+      Built build/app/outputs/flutter-apk/app-release.apk (44.3MB), 168.9s
  10 Run flutter build appbundle --release              success
-      Built build/app/outputs/bundle/release/app-release.aab (45.2MB), 7.5s
+      Built build/app/outputs/bundle/release/app-release.aab (45.2MB), 8.1s
  11 Run actions/upload-artifact@v4                     success
       Artifact name: android-builds
-      Artifact zip size: 66399909 bytes
-      Artifact zip SHA-256: b9cc8005c2c962e2a6a0a2e1eda937c6dea0eed3bd5ed26c545461e96abea9f1
-      Expires: 2026-12-22T19:12:46Z
+      Artifact zip size: 66399903 bytes
+      Artifact zip SHA-256: 930a351da6ef4280408680f2703fa5c3df8fe37d4d748863d86de8222a2780b8
+      Expires: 2026-12-22T19:18:11Z
 Release job: skipped (only runs on tag push v*)
 
-Previous successful run:
+Previous successful runs:
+  Run 49622754078 attempt 2 @ beb30f58f3b2506022d69bdd9971638d5f42eaba
+  URL: https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49622754078
+  Artifact: android-builds (ID 16920555975), zip 66399909 bytes,
+  SHA-256 b9cc8005c2c962e2a6a0a2e1eda937c6dea0eed3bd5ed26c545461e96abea9f1
+  Expires: 2026-12-22T19:12:46Z
   Run 49621314857 @ 70ba9a7c725cc7bc3621c709edec0f5767209245
   URL: https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49621314857
   Artifact: android-builds (ID 16919740157), zip 66399912 bytes,

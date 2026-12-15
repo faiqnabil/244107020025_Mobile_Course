@@ -65,9 +65,9 @@ Catatan: artefak build tidak di-commit (diabaikan .gitignore) dan TIDAK diunggah
 
 Eksekusi remote GitHub Actions
 ------------------------------
-Run sukses terakhir (HEAD dokumentasi): 49622754078 attempt 2
-URL: https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49622754078
-Commit: beb30f58f3b2506022d69bdd9971638d5f42eaba
+Run sukses terverifikasi: 49624694351
+URL: https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49624694351
+Commit: 60f2f49
 Event: push ke main
 Runner: ubuntu-latest, Flutter stable 3.50.3
 Hasil step:
@@ -76,26 +76,27 @@ Hasil step:
   - dart format --output=none --set-exit-if-changed .: success
       Formatted 4 files (0 changed) in 0.01 seconds.
   - flutter analyze --fatal-infos: success
-      No issues found! (ran in 7.7s)
+      No issues found! (ran in 9.0s)
   - flutter test --coverage: success (4 test)
   - flutter build apk --release: success
-      Built build/app/outputs/flutter-apk/app-release.apk (44.3MB), 206.7 detik
+      Built build/app/outputs/flutter-apk/app-release.apk (44.3MB), 168.9 detik
   - flutter build appbundle --release: success
-      Built build/app/outputs/bundle/release/app-release.aab (45.2MB), 7.5 detik
+      Built build/app/outputs/bundle/release/app-release.aab (45.2MB), 8.1 detik
   - actions/upload-artifact@v4: success
-      Artifact: android-builds (ID 16920555975)
-      Ukuran zip: 66.399.909 byte
-      SHA-256 zip: b9cc8005c2c962e2a6a0a2e1eda937c6dea0eed3bd5ed26c545461e96abea9f1
-      Kedaluwarsa: 2026-12-22T19:12:46Z
-      URL: https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49622754078/artifacts/16920555975
+      Artifact: android-builds (ID 16921056041)
+      Ukuran zip: 66.399.903 byte
+      SHA-256 zip: 930a351da6ef4280408680f2703fa5c3df8fe37d4d748863d86de8222a2780b8
+      Kedaluwarsa: 2026-12-22T19:18:11Z
+      URL: https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49624694351/artifacts/16921056041
   - job release: skipped (hanya untuk tag v*)
 
-Run sukses sebelumnya: 49621314857 pada commit
-70ba9a7c725cc7bc3621c709edec0f5767209245
-URL: https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49621314857
-Artifact: android-builds (ID 16919740157), zip 66.399.912 byte,
-SHA-256 f00c46931a7b1b6a049685cc00fdd594aeed74e429fbe4f9aa6018187ad55d58,
-kedaluwarsa 2026-12-22T19:02:16Z. Seluruh step test-and-build sukses.
+Run sukses sebelumnya:
+  49622754078 attempt 2, commit beb30f58f3b2506022d69bdd9971638d5f42eaba
+    Artifact android-builds ID 16920555975, zip 66.399.909 byte,
+    SHA-256 b9cc8005c2c962e2a6a0a2e1eda937c6dea0eed3bd5ed26c545461e96abea9f1.
+  49621314857, commit 70ba9a7c725cc7bc3621c709edec0f5767209245
+    Artifact android-builds ID 16919740157, zip 66.399.912 byte,
+    SHA-256 f00c46931a7b1b6a049685cc00fdd594aeed74e429fbe4f9aa6018187ad55d58.
 
 Riwayat kegagalan CI yang tertangkap dan diperbaiki:
   - Run 49615408948 (commit e40ca8e): flutter analyze --fatal-infos gagal karena
