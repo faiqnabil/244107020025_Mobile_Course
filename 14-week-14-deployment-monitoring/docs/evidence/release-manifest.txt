@@ -1,0 +1,48 @@
+Week 14 Release Manifest
+========================
+Generated: 2026-12-15 (lokal, Windows)
+Project folder: D:\mobile\14-week-14-deployment-monitoring
+Package/app: week_14_deployment_monitoring
+Application ID Android: com.example.u_14_week_14_deployment_monitoring
+Version: 1.0.0+2 (versionName 1.0.0, versionCode 2)
+
+Git kandidat rilis
+------------------
+Commit kandidat: d27573d03b6a1feaff5c3d967b9f9ddb3f818980 (short: d27573d)
+Tag: v1.0.0-beta.2 (annotated, menunjuk commit kandidat di atas)
+Catatan: manifest ini di-commit setelah tag sebagai catatan bukti.
+
+Artefak AAB
+-----------
+Path: build/app/outputs/bundle/release/app-release.aab
+Ukuran: 49.029.279 byte (46,8 MB)
+SHA-256: 064596663fe6094a767d8f1e7be8d970f9d978b4d27863fa88ea7149ba5f9211
+Status build: sukses (flutter build appbundle --release, 617,7 detik pada build bersih)
+Signing: fallback signing debug karena android/key.properties dan keystore release tidak tersedia
+Catatan: AAB tidak diunggah ke layanan distribusi mana pun.
+
+Hasil pemeriksaan yang benar-benar dijalankan
+---------------------------------------------
+1. flutter pub get                          -> Got dependencies! (sukses)
+2. dart format --output=none --set-exit-if-changed . -> Formatted 8 files (0 changed), exit 0
+3. flutter analyze --fatal-infos            -> No issues found! (exit 0)
+4. flutter test --reporter expanded         -> +14: All tests passed! (14 test lulus, exit 0)
+5. flutter build appbundle --release        -> Built build\app\outputs\bundle\release\app-release.aab (46.8MB), exit 0
+
+Rincian test (14):
+- test/log_sanitizer_test.dart: 3 test (redaksi PII/token, deteksi PII, sanitasi parameter)
+- test/monitoring_service_test.dart: 6 test (kontrak event, validasi, error non-fatal, batas cermin lokal, mode offline, versi)
+- test/widget_test.dart: 5 test (UI offline, tolak PII, event tanpa isi formulir, input kosong, tombol error uji debug)
+
+Toolchain
+---------
+Flutter 3.47.2 (stable), Dart 3.13.2, Java 25 (Android Studio JBR), Android Gradle Plugin 9.1.0
+Firebase package terkunci: firebase_core 2.32.0, firebase_crashlytics 3.5.7, firebase_analytics 10.10.7
+
+Keterbatasan / tidak dilakukan (tidak ada bukti palsu)
+-------------------------------------------------------
+- android/app/google-services.json dan lib/firebase_options.dart tidak tersedia -> Firebase tidak terinisialisasi; aplikasi memakai OfflineMonitoringService (cermin lokal).
+- Tidak ada akses Google Play Console / project Firebase / kredensial -> distribusi beta TIDAK diunggah.
+- Tidak ada perangkat Android terhubung -> pengujian perangkat dan bukti instalasi tester TIDAK dilakukan.
+- Verifikasi dashboard Crashlytics/Analytics TIDAK dilakukan; tidak ada tangkapan layar dashboard yang dibuat.
+- Keputusan rilis: TAHAN perluasan distribusi eksternal sampai konfigurasi Firebase, signing release, dan uji perangkat non-produksi tersedia.
