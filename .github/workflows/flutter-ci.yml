@@ -30,6 +30,7 @@ jobs:
       - name: Preinstall Android NDK dengan retry
         shell: bash
         run: |
+          set +o pipefail
           SDKMANAGER="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
           for attempt in 1 2 3 4; do
