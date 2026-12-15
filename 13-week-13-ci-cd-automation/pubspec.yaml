@@ -35,6 +35,10 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
 
+  # Material UI resmi Flutter; package:flutter/material.dart sudah deprecated
+  # pada Flutter 3.50+ sehingga analyzer --fatal-infos gagal di CI.
+  material_ui: ^1.14.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
