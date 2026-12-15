@@ -5,6 +5,10 @@ Pipeline GitHub Actions menjalankan pemeriksaan format, analisis statis, penguji
 serta build Android (APK dan AAB) secara otomatis, lalu menyimpan kedua artefak
 sebagai artifact workflow.
 
+**Status CI:** ✅ sukses pada run [`49621314857`](https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49621314857)
+(commit `70ba9a7`, branch `main`, Flutter 3.50.3 di ubuntu-latest). Lihat bukti
+lengkap di [`docs/evidence/github-actions-run.txt`](docs/evidence/github-actions-run.txt).
+
 ---
 
 ## 🎯 Tujuan Pembelajaran
@@ -22,7 +26,7 @@ Aplikasi **Release Checklist** menampilkan empat tahapan pipeline CI
 (format, analisis statis, pengujian, build artefak). Pengguna dapat mencentang
 setiap tahapan; status berubah menjadi siap rilis ketika keempatnya selesai.
 
-- `lib/main.dart` — UI aplikasi dan tampilan versi `1.1.0+2`.
+- `lib/main.dart` — UI aplikasi dan tampilan versi `1.1.0+2` (memakai package resmi `material_ui`).
 - `lib/release_checklist.dart` — model daftar kesiapan rilis yang dapat diuji.
 - `test/release_checklist_test.dart` — unit test model.
 - `test/widget_test.dart` — widget test tampilan dan interaksi.

@@ -2,10 +2,11 @@
 
 **Project:** `13-week-13-ci-cd-automation` (Flutter Release Checklist)  
 **Tanggal verifikasi:** 2026-12-16  
-**Commit dasar:** `4818555` (`main`, sebelum perubahan Minggu 13 pada working tree)  
+**Commit dasar:** `4818555` (`main`, sebelum perubahan Minggu 13)  
+**Commit implementasi:** `e40ca8e` (di-amend sebelum push), dilanjutkan perbaikan CI `c5c798d` (material_ui) dan `70ba9a7` (AGP 9.1.1)  
 **Versi terverifikasi:** `1.1.0+2` (versionName `1.1.0`, versionCode `2`)  
 **Versi berikutnya:** `1.1.1+3` (tag rencana `v1.1.1`)  
-**Status:** pipeline tervalidasi **lokal** (format, analyze, test, build APK/AAB); eksekusi remote GitHub Actions **belum dilakukan** dari lingkungan ini dan tidak ada bukti palsu yang dibuat.
+**Status:** pipeline tervalidasi **lokal dan remote GitHub Actions**. Run `49621314857` pada commit `70ba9a7` sukses seluruh step `test-and-build` dan berhasil mengunggah artifact `android-builds`.
 
 ---
 
@@ -50,26 +51,36 @@ commit / pull_request / tag v* / workflow_dispatch
 
 ## 2. Eksekusi lokal (bukti nyata)
 
-Semua perintah dijalankan dari `D:\mobile\13-week-13-ci-cd-automation` pada 2026-12-16 dengan Flutter 3.47.2 stable, Dart 3.13.2, Java 25, Android Gradle Plugin 9.1.0. Detail mentah ada di `docs/evidence/pipeline-manifest.txt`.
+Semua perintah dijalankan dari `D:\mobile\13-week-13-ci-cd-automation` pada 2026-12-16 dengan Flutter 3.47.2 stable, Dart 3.13.2, Java 25, Android Gradle Plugin 9.1.1, dan dependency `material_ui` 1.14.0. Detail mentah ada di `docs/evidence/pipeline-manifest.txt`.
 
 | Pemeriksaan | Perintah | Hasil |
 |---|---|---|
-| Dependensi | `flutter pub get` | Sukses (27 dependency ter-resolve) |
+| Dependensi | `flutter pub get` | Sukses (termasuk `material_ui` 1.14.0) |
 | Format | `dart format --output=none --set-exit-if-changed .` | Sukses, 4 file Dart, 0 berubah |
 | Analisis statis | `flutter analyze --fatal-infos` | Sukses, `No issues found!` |
 | Unit & widget test | `flutter test --coverage` | Sukses, **4 test lulus** (`+4: All tests passed!`) |
-| Build APK | `flutter build apk --release` | Sukses, `app-release.apk` **43,4 MB** (45.479.964 byte) dalam 535,7 detik; SHA-256 `D0597577D64475CD37C4E02A5F59A8C24CDC2F871BFFCD7F6E00737CB3895754` |
-| Build AAB | `flutter build appbundle --release` | Sukses, `app-release.aab` **43,3 MB** (45.382.286 byte) dalam 22,0 detik; SHA-256 `DD695B90B5E475F4B9F8BEADFDEF660AEE1673428170712DE80268C551376266` |
+| Build APK | `flutter build apk --release` | Sukses, `app-release.apk` **43,4 MB** (45.550.781 byte); SHA-256 `fab418578761635cc073b617e70d4bdb223c310f6583266f7d2e35f316d27476` |
+| Build AAB | `flutter build appbundle --release` | Sukses, `app-release.aab` **43,4 MB** (45.477.152 byte); SHA-256 `7b8cd628186eca31096adc798c5e6aed441aebedb8ed014eeb0e6d44efce4fd5` |
 | Laporan coverage | `coverage/lcov.info` | Dihasilkan oleh `flutter test --coverage` |
 
 ### Cakupan pengujian
 - `test/release_checklist_test.dart` (2 test): state awal checklist (0/4, belum siap rilis), toggle progres hingga 4/4 dan kembali belum siap rilis.
 - `test/widget_test.dart` (2 test): tampilan versi + empat tahap pemeriksaan CI, serta interaksi mencentang semua checklist hingga status "Siap rilis".
 
+### Eksekusi remote GitHub Actions
+- **Run sukses:** `49621314857` pada commit `70ba9a7c725cc7bc3621c709edec0f5767209245`, event `push` ke `main`, runner `ubuntu-latest` dengan Flutter stable `3.50.3`.
+- **URL run:** https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49621314857
+- **Step `test-and-build`:** checkout, Flutter setup, `flutter pub get`, format (`0 changed`), analyze (`No issues found!`), test (4 lulus), build APK (`44.3MB`, 187.2 detik), build AAB (`45.2MB`, 7.6 detik), dan `upload-artifact@v4` semuanya **success**.
+- **Artifact:** `android-builds` (ID `16919740157`), ukuran zip 66.399.912 byte, SHA-256 `f00c46931a7b1b6a049685cc00fdd594aeed74e429fbe4f9aa6018187ad55d58`, kedaluwarsa 2026-12-22T19:02:16Z.
+- **Kegagalan CI yang tertangkap dan diperbaiki:**
+  1. Run `49615408948` (`e40ca8e`): `flutter analyze --fatal-infos` gagal karena `package:flutter/material.dart` deprecated pada Flutter 3.50.3. Diperbaiki di `c5c798d` dengan `material_ui: ^1.14.0`.
+  2. Run `49617939499` (`c5c798d`): `flutter build apk --release` gagal karena Flutter 3.50.3 mensyaratkan AGP minimum 9.1.1 (proyek 9.1.0). Diperbaiki di `70ba9a7`.
+
 ### Keterbatasan eksekusi
-- **Remote GitHub Actions run belum dilakukan.** Lingkungan ini tidak menjalankan `git push`/tidak memiliki kredensial GitHub Actions untuk memicu runner remote; karena itu tidak ada tangkapan layar tab Actions yang dibuat. Folder `screenshots/` tetap hanya `.gitkeep`.
+- **Tangkapan layar tab Actions tidak dibuat.** Bukti remote disimpan sebagai metadata run, log step, dan metadata artifact pada `docs/evidence/github-actions-run.txt` serta GitHub API. Folder `screenshots/` tetap hanya `.gitkeep`.
 - **Signing release:** `android/app/build.gradle.kts` masih memakai `signingConfigs.getByName("debug")`; APK/AAB hanya untuk verifikasi pipeline dan **tidak layak** diunggah ke Play Store.
-- Catatan build Windows: percobaan awal sempat gagal sementara saat direktori `build` dipakai bersamaan (file `intermediary-bundle.aab`/pemeriksaan symbol hilang). Setelah `flutter clean`, `flutter pub get`, dan build berurutan tanpa proses Gradle paralel, APK dan AAB berhasil dibangun lengkap dengan `libapp.so` dan `libflutter.so` untuk tiga ABI. Kegagalan awal bersifat lingkungan, bukan kegagalan kode/pipeline.
+- **Tag rilis belum diuji:** job `release` (draft GitHub release) belum pernah berjalan karena belum ada push tag `v*`.
+- Catatan build Windows: percobaan awal sempat gagal sementara saat direktori `build`/cache Gradle dipakai proses paralel. Setelah `flutter clean`, `gradlew --stop`, pembersihan cache transform, dan build berurutan, APK dan AAB berhasil dibangun lengkap dengan `libapp.so` dan `libflutter.so` untuk tiga ABI.
 
 ---
 
@@ -85,8 +96,9 @@ Kedua artefak dibangun dengan `--release` dan diunggah oleh `actions/upload-arti
 
 ### 3.3 Menjalankan workflow dan commit
 - **Commit dasar yang diverifikasi:** `4818555`.
-- Perubahan minggu 13 (workflow, aplikasi modul, tes, dokumentasi) berada pada working tree dan belum di-commit saat laporan ini dibuat; setelah di-commit, catat hash commit baru pada manifest.
-- **Remote run:** belum dijalankan (lihat keterbatasan). Saat push/PR ke `main`, workflow root akan otomatis berjalan; unduh artefak dan simpan tautan run + commit SHA sebagai bukti tambahan.
+- **Commit implementasi:** `e40ca8e` (proyek Flutter, workflow, tes, dokumentasi, `android/`).
+- **Commit perbaikan CI:** `c5c798d` (migrasi `material_ui`) dan `70ba9a7` (AGP 9.1.1), keduanya sudah di-push ke `origin/main`.
+- **Remote run sukses:** run `49621314857` pada commit `70ba9a7`, artifact `android-builds` ID `16919740157` dapat diunduh sampai 2026-12-22. Tautan, log ringkas, dan hash artefak tercatat di `docs/evidence/github-actions-run.txt`.
 
 ### 3.4 Versi berikutnya, pemeriksaan, dan risiko keamanan
 - **Versi berikutnya:** `1.1.1+3` (patch, tag `v1.1.1`). Versi saat ini `1.1.0+2`.
@@ -117,8 +129,8 @@ Kedua artefak dibangun dengan `--release` dan diunggah oleh `actions/upload-arti
 
 ---
 
-## 5. Langkah lanjutan saat akses GitHub tersedia
-1. Commit perubahan minggu 13 dan push ke branch/fitur atau `main`.
-2. Buka tab **Actions**, pastikan workflow **Flutter CI (Week 13)** hijau pada commit tersebut.
-3. Unduh artefak `android-builds`, verifikasi isi APK/AAB, dan simpan tautan run, commit SHA, serta ukuran/SHA-256 artefak ke `docs/evidence/pipeline-manifest.txt`.
-4. Buat tag `v1.1.1` pada commit yang lulus, push tag, tinjau draft release, lalu putuskan promosi setelah signing release dan uji perangkat tersedia.
+## 5. Langkah lanjutan
+1. Unduh artifact `android-builds` dari run `49621314857` (tautan di `docs/evidence/github-actions-run.txt`) dan verifikasi isi APK/AAB.
+2. Siapkan keystore release di luar repo dan injeksikan melalui GitHub Actions Secrets hanya pada workflow rilis bertag.
+3. Aktifkan branch protection/tag protection, lalu buat tag `v1.1.1` pada commit yang lulus setelah versi dinaikkan ke `1.1.1+3`; push tag akan menjalankan job `release` (draft) untuk ditinjau manual.
+4. Lakukan uji instalasi pada perangkat Android non-produksi dan audit izin/kebijakan toko sebelum promosi ke Google Play.

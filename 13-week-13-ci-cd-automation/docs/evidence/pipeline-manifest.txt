@@ -1,6 +1,6 @@
 Week 13 CI/CD Pipeline Manifest
 ===============================
-Generated: 2026-12-16 (lokal, Windows)
+Generated: 2026-12-16 (lokal Windows + GitHub Actions ubuntu-latest)
 Project folder: D:\mobile\13-week-13-ci-cd-automation
 Package/app: week_13_ci_cd_automation
 Application ID Android: id.polinema.jti.week_13_ci_cd_automation
@@ -9,10 +9,13 @@ Versi berikutnya (rencana): 1.1.1+3 (tag v1.1.1)
 
 Git
 ---
-Commit dasar (HEAD): 48185554eebdd43892e7b6f5e0869f3b62168b33 (short: 4818555)
-Branch: main
-Catatan: perubahan Minggu 13 (workflow, aplikasi modul, tes, dokumentasi) masih
-berada di working tree dan belum di-commit saat verifikasi lokal dijalankan.
+Commit dasar sebelum Minggu 13: 48185554eebdd43892e7b6f5e0869f3b62168b33 (4818555)
+Commit implementasi Minggu 13: e40ca8ed2cd81131490e58efbc23113c988bc505 (di-amend
+  sebelum push; berisi proyek Flutter, workflow, tes, dokumentasi, android/)
+Commit perbaikan kompatibilitas CI:
+  c5c798d95b350ea31f0dafa42e6126ae71bb772f - migrasi ke package material_ui ^1.14.0
+  70ba9a7c725cc7bc3621c709edec0f5767209245 - Android Gradle Plugin 9.1.1
+Branch: main (di-push ke origin/main; run CI sukses pada commit 70ba9a7)
 
 Workflow
 --------
@@ -25,58 +28,96 @@ Steps CI: pub get -> versioning tag -> dart format check -> flutter analyze
           build appbundle --release -> upload-artifact@v4 (android-builds,
           retention-days 7, if-no-files-found: error)
 
-Hasil pemeriksaan lokal yang benar-benar dijalankan (2026-12-16)
-----------------------------------------------------------------
+Hasil pemeriksaan lokal final (2026-12-16, Flutter 3.47.2, Dart 3.13.2)
+------------------------------------------------------------------------
 1. flutter pub get
-   -> Got dependencies! (sukses)
+   -> Got dependencies! (sukses; termasuk material_ui 1.14.0)
 2. dart format --output=none --set-exit-if-changed .
-   -> Formatted 4 files (0 changed) in 0.04 seconds (exit 0)
+   -> Formatted 4 files (0 changed) in 0.11 seconds (exit 0)
 3. flutter analyze --fatal-infos
-   -> Analyzing 13-week-13-ci-cd-automation... No issues found! (ran in 94.7s, exit 0)
-4. flutter test --coverage
+   -> Analyzing 13-week-13-ci-cd-automation... No issues found! (ran in 25.2s, exit 0)
+4. flutter test --coverage --reporter expanded
    -> +4: All tests passed! (exit 0)
    Rincian:
    - test/release_checklist_test.dart: 2 test lulus
    - test/widget_test.dart: 2 test lulus
-5. flutter build apk --release
-   -> Built build\app\outputs\flutter-apk\app-release.apk (43.4MB)
-      dalam 535.7 detik (build bersih setelah flutter clean), exit 0
+5. flutter build apk --release (setelah AGP 9.1.1; cache Gradle transform dibersihkan)
+   -> Built build\app\outputs\flutter-apk\app-release.apk (43.4MB) dalam 275.2 detik, exit 0
 6. flutter build appbundle --release
-   -> Built build\app\outputs\bundle\release\app-release.aab (43.3MB)
-      dalam 22.0 detik (incremental setelah APK), exit 0
+   -> Built build\app\outputs\bundle\release\app-release.aab (43.4MB) dalam 21.5 detik, exit 0
 
-Artefak
---------
+Artefak lokal final
+-------------------
 APK:
   Path: build\app\outputs\flutter-apk\app-release.apk
-  Ukuran: 45.479.964 byte (43.4 MB)
-  SHA-256: D0597577D64475CD37C4E02A5F59A8C24CDC2F871BFFCD7F6E00737CB3895754
+  Ukuran: 45.550.781 byte (43.4 MB)
+  SHA-256: fab418578761635cc073b617e70d4bdb223c310f6583266f7d2e35f316d27476
   Status: sukses; berisi libflutter.so dan libapp.so (arm64-v8a, armeabi-v7a, x86_64)
 AAB:
   Path: build\app\outputs\bundle\release\app-release.aab
-  Ukuran: 45.382.286 byte (43.3 MB)
-  SHA-256: DD695B90B5E475F4B9F8BEADFDEF660AEE1673428170712DE80268C551376266
+  Ukuran: 45.477.152 byte (43.4 MB)
+  SHA-256: 7b8cd628186eca31096adc798c5e6aed441aebedb8ed014eeb0e6d44efce4fd5
   Status: sukses; berisi libflutter.so, libapp.so, dan debug symbols (.sym) untuk 3 ABI
 Signing: fallback signing debug (signingConfigs.getByName("debug")) karena
          android/key.properties dan keystore release tidak tersedia
 Catatan: artefak build tidak di-commit (diabaikan .gitignore) dan TIDAK diunggah
          ke Google Play Console/distribusi mana pun.
 
+Eksekusi remote GitHub Actions
+------------------------------
+Run sukses: 49621314857
+URL: https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49621314857
+Commit: 70ba9a7c725cc7bc3621c709edec0f5767209245
+Event: push ke main
+Runner: ubuntu-latest, Flutter stable 3.50.3
+Hasil step:
+  - checkout, flutter setup, flutter pub get: success
+  - Set version from tag: skipped (bukan tag)
+  - dart format --output=none --set-exit-if-changed .: success
+      Formatted 4 files (0 changed) in 0.01 seconds.
+  - flutter analyze --fatal-infos: success
+      No issues found! (ran in 7.3s)
+  - flutter test --coverage: success (4 test)
+  - flutter build apk --release: success
+      Built build/app/outputs/flutter-apk/app-release.apk (44.3MB), 187.2 detik
+  - flutter build appbundle --release: success
+      Built build/app/outputs/bundle/release/app-release.aab (45.2MB), 7.6 detik
+  - actions/upload-artifact@v4: success
+      Artifact: android-builds (ID 16919740157)
+      Ukuran zip: 66.399.912 byte
+      SHA-256 zip: f00c46931a7b1b6a049685cc00fdd594aeed74e429fbe4f9aa6018187ad55d58
+      Kedaluwarsa: 2026-12-22T19:02:16Z
+      URL: https://github.com/faiqnabil/244107020025_Mobile_Course/actions/runs/49621314857/artifacts/16919740157
+  - job release: skipped (hanya untuk tag v*)
+
+Riwayat kegagalan CI yang tertangkap dan diperbaiki:
+  - Run 49615408948 (commit e40ca8e): flutter analyze --fatal-infos gagal karena
+    package:flutter/material.dart deprecated di Flutter 3.50.3 (info diagnostic).
+    Diperbaiki di commit c5c798d: tambah dependency material_ui ^1.14.0 dan
+    ganti import ke package:material_ui/material_ui.dart.
+  - Run 49617939499 (commit c5c798d): flutter build apk gagal karena Flutter
+    3.50.3 mensyaratkan Android Gradle Plugin minimum 9.1.1 (proyek 9.1.0).
+    Diperbaiki di commit 70ba9a7: naikkan AGP ke 9.1.1 pada settings.gradle.kts.
+  - Run 49621314857 (commit 70ba9a7): seluruh step test-and-build sukses.
+
 Toolchain
 ---------
-Flutter 3.47.2 (stable), Dart 3.13.2, Java OpenJDK 25.0.2 (Android Studio JBR)
-Android Gradle Plugin 9.1.0, Gradle 9.3.1, compileSdk/targetSdk dari Flutter
-flutter_lints 6.0.0; tidak ada dependency eksternal selain Flutter SDK.
+Lokal: Flutter 3.47.2 (stable), Dart 3.13.2, Java OpenJDK 25.0.2 (Android Studio
+  JBR), Android Gradle Plugin 9.1.1, Gradle 9.3.1, flutter_lints 6.0.0,
+  material_ui 1.14.0.
+CI: ubuntu-latest, Flutter stable 3.50.3 (subosito/flutter-action@v2),
+  Android Gradle Plugin 9.1.1, Gradle 9.3.1.
+Tidak ada dependency eksternal selain Flutter SDK + material_ui resmi.
 
 Keterbatasan / tidak dilakukan (tidak ada bukti palsu)
--------------------------------------------------------
-- GitHub Actions remote run BELUM dilakukan: tidak ada push/otentikasi ke GitHub
-  Actions dari lingkungan ini. Tidak ada tangkapan layar tab Actions yang dibuat;
-  folder screenshots/ tetap hanya berisi .gitkeep.
+------------------------------------------------------
+- Tangkapan layar tab Actions tidak dibuat; bukti remote berupa metadata run,
+  log step, dan artifact dari GitHub API (lihat evidence/github-actions-run.txt).
 - Signing release belum dikonfigurasi: android/app/build.gradle.kts memakai
   signingConfigs.getByName("debug"); artefak TIDAK layak diunggah ke Play Store.
 - Verifikasi instalasi pada perangkat Android fisik/emulator dan unggah ke
   Google Play Console TIDAK dilakukan.
-- Catatan lingkungan: build Gradle Windows sempat gagal saat direktori build
-  dipakai bersamaan; build ulang dilakukan setelah flutter clean secara
-  berurutan tanpa proses Gradle paralel.
+- Tag rilis v1.1.0/v1.1.1 belum dibuat/di-push; job release belum diuji remote.
+- Catatan lingkungan lokal: build Gradle Windows sempat gagal sementara karena
+  direktori build/cache Gradle dipakai proses paralel; setelah flutter clean,
+  gradlew --stop, dan pembersihan cache transform, build berurutan sukses.
