@@ -8,10 +8,10 @@ Version: 1.0.0+2 (versionName 1.0.0, versionCode 2)
 
 Git kandidat rilis
 ------------------
-Commit kandidat: 0ff30989e3ce6747ec3cde6318c66e35cef0d707 (short: 0ff3098)
+Commit kandidat: 84f67172a9b5b2b7265df75e44cb0b2ab32bf56d (short: 84f6717)
 Tag: v1.0.0-beta.2 (annotated, menunjuk commit kandidat di atas)
 Catatan: manifest ini di-commit setelah tag sebagai catatan bukti.
-Catatan rewrite: hash kandidat diperbarui dari d27573d (history lama) ke 0ff3098 setelah rewrite pesan commit; tree dan isi commit identik.
+Catatan rewrite: hash kandidat diperbarui mengikuti rewrite pesan commit (d27573d -> 0ff3098 -> 84f6717); tree dan isi commit identik.
 
 Artefak AAB
 -----------
