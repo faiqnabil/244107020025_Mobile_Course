@@ -107,22 +107,16 @@ void main() {
       },
     );
 
-    test(
-      'judul melebihi 100 karakter mengembalikan LocalFailure dan tidak memanggil repository',
-      () async {
-        final repo = FakeNoteRepository();
-        final useCase = AddNote(repo);
-        final longTitle = 'A' * 101;
+    test('judul melebihi 100 karakter mengembalikan LocalFailure dan tidak memanggil repository', () async {
+      final repo = FakeNoteRepository();
+      final useCase = AddNote(repo);
+      final longTitle = 'A' * 101;
 
-        final result = await useCase.call(title: longTitle);
-        expect(result.failure, isA<LocalFailure>());
-        expect(
-          result.failure?.message,
-          'Judul catatan maksimal 100 karakter',
-        );
-        expect(result.note, isNull);
-        expect(repo.savedNote, isNull);
-      },
-    );
+      final result = await useCase.call(title: longTitle);
+      expect(result.failure, isA<LocalFailure>());
+      expect(result.failure?.message, 'Judul catatan maksimal 100 karakter');
+      expect(result.note, isNull);
+      expect(repo.savedNote, isNull);
+    });
   });
 }
