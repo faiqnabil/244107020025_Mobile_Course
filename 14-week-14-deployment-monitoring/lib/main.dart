@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'monitoring/firebase_bootstrap.dart';
 import 'monitoring/monitoring_service.dart';
