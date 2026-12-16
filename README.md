@@ -147,6 +147,7 @@ Setiap modul praktikum diverifikasi dengan pengujian berlapis sebelum di-commit 
 
 * 📑 **Portofolio Singkat Mahasiswa:** [`portfolio-summary.md`](portfolio-summary.md)
 * 🛡️ **Workflow Otomasi CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
+* 🔐 **Workflow Security CI (Week 15):** [`.github/workflows/security-ci.yml`](.github/workflows/security-ci.yml)
 * 📝 **Audit & Review Paruh Semester (UTS):** [`08-week-8-mid-project-review/`](08-week-8-mid-project-review/)
 * 🤖 **AI Engineering Log & Decision Matrix:** [`09-week-9-ai-assisted-development/docs/ai-log.md`](09-week-9-ai-assisted-development/docs/ai-log.md)
 

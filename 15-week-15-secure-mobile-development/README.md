@@ -28,7 +28,7 @@ Ruang lingkup: folder `15-week-15-secure-mobile-development/` (aplikasi Flutter 
 | **Redaksi log & PII** | `SafeLogger` debug-only + `LogSanitizer` (JWT, Bearer, password/secret/api_key, email, NIK, no. HP, query sensitif); token hanya tampil sebagai `*** (n karakter)` | `lib/security/log_sanitizer.dart`, `lib/security/safe_logger.dart`, `test/log_sanitizer_test.dart` (7 test) |
 | **Komunikasi & pinning** | `buildPinnedDio`: `SecurityContext(withTrustedRoots: false)` + CA aset + `badCertificateCallback` selalu `false`; `AppConfig` menolak URL non-HTTPS; `network_security_config.xml` menolak cleartext & CA pengguna | `lib/data/pinned_dio.dart`, `test/pinned_dio_test.dart` (3 test, termasuk uji negatif CA tidak dipin) |
 | **Hardening Android** | `allowBackup=false`, `fullBackupContent=false`, `usesCleartextTraffic=false`, `networkSecurityConfig`, `FLAG_SECURE` di `MainActivity`, permission hanya `INTERNET` | `android/app/src/main/AndroidManifest.xml`, `res/xml/network_security_config.xml`, `MainActivity.kt`, test statis |
-| **Secrets & higiene repo** | `API_BASE_URL`/`USE_DEMO_BACKEND` lewat `--dart-define`; `.gitignore` mengabaikan `.env*`, `key.properties`, `*.jks`, `*.keystore`; CI secret scan | `lib/config/app_config.dart`, `.gitignore`, `config/dart_define.example.json`, `.github/workflows/security-ci.yml` |
+| **Secrets & higiene repo** | `API_BASE_URL`/`USE_DEMO_BACKEND` lewat `--dart-define`; `.gitignore` mengabaikan `.env*`, `key.properties`, `*.jks`, `*.keystore`; CI secret scan | `lib/config/app_config.dart`, `.gitignore`, `config/dart_define.example.json`, `.github/workflows/security-ci.yml` (root monorepo) |
 | **Hardening build release** | `--obfuscate --split-debug-info=build/symbols`, `isMinifyEnabled`, `isShrinkResources`, `proguard-rules.pro`, signing release dari `android/key.properties` bila tersedia | `android/app/build.gradle.kts`, `android/app/proguard-rules.pro`, `docs/evidence/verification.md` |
 | **Privasi** | Inventaris data, klasifikasi, data minimization, retensi, log/screenshot/clipboard | `docs/privacy-review.md` |
 | **Threat model & risk register** | 8 aset, aktor, jalur serangan, kontrol; risiko sisa & keputusan menerima risiko | `docs/threat-model.md`, `docs/risk-register.md` |
@@ -97,8 +97,10 @@ Ruang lingkup: folder `15-week-15-secure-mobile-development/` (aplikasi Flutter 
 ├── screenshots/
 │   ├── 01-login.png
 │   └── 02-dashboard.png
-└── .github/workflows/security-ci.yml
+└── .github/workflows/security-ci.yml   (salinan cermin; workflow aktif ada di root)
 ```
+
+> **Catatan CI:** GitHub Actions hanya membaca workflow dari `.github/workflows/` di root repositori. Workflow yang benar-benar dieksekusi adalah [`../.github/workflows/security-ci.yml`](../.github/workflows/security-ci.yml) dengan `working-directory: 15-week-15-secure-mobile-development`; berkas di dalam folder minggu ini hanya salinan dokumentasi.
 
 ## 4. Menjalankan pemeriksaan
 

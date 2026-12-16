@@ -1,0 +1,57 @@
+name: Security CI (Week 15)
+
+# Workflow ini HARUS berada di root .github/workflows/ agar dibaca GitHub Actions
+# pada monorepo. Salinan di 15-week-15-secure-mobile-development/.github/workflows/
+# hanya sebagai dokumentasi modul dan tidak dieksekusi oleh GitHub.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '15-week-15-secure-mobile-development/**'
+      - '.github/workflows/security-ci.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '15-week-15-secure-mobile-development/**'
+      - '.github/workflows/security-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 15-week-15-secure-mobile-development
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Resolve dependencies
+        run: flutter pub get
+      - name: Format check
+        run: dart format --output=none --set-exit-if-changed .
+      - name: Static analysis
+        run: flutter analyze --fatal-infos
+      - name: Unit and widget tests (includes pinning negative test)
+        run: flutter test
+      - name: Dependency audit (informational)
+        run: flutter pub outdated
+      - name: Secret pattern scan
+        shell: bash
+        run: |
+          if grep -RIn --exclude-dir=build --exclude-dir=.dart_tool --exclude-dir=.git \
+            -E "(api[_-]?key|secret|password)\s*[:=]\s*['\"][^'\"]{8,}['\"]" lib; then
+            echo "::error::Kemungkinan secret hardcoded ditemukan di lib/"
+            exit 1
+          fi
+          echo "Tidak ada secret hardcoded yang terdeteksi."

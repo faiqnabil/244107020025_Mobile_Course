@@ -1,5 +1,8 @@
 name: Security CI (Week 15)
 
+# SALINAN DOKUMENTASI SAJA — GitHub Actions tidak membaca workflow di subfolder.
+# Workflow aktif ada di root: .github/workflows/security-ci.yml
+
 on:
   push:
     paths:

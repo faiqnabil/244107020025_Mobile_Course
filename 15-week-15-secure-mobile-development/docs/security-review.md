@@ -126,7 +126,7 @@
   - `lib/config/app_config.dart` hanya memakai `String.fromEnvironment('API_BASE_URL', ...)` dan `USE_DEMO_BACKEND`; tidak ada API key/secret di kode.
   - `.gitignore` menambahkan `.env`, `.env.*`, `key.properties`, `android/key.properties`, `*.jks`, `*.keystore`, `*.p12`, `*.pfx`, `/build/symbols/`, `*.symbols`.
   - `config/dart_define.example.json` hanya contoh nilai non-rahasia.
-  - `.github/workflows/security-ci.yml` menjalankan format, analyze, test, `flutter pub outdated`, dan grep secret hardcoded.
+  - `.github/workflows/security-ci.yml` (root monorepo, aktif) menjalankan format, analyze, test, `flutter pub outdated`, dan grep secret hardcoded untuk `working-directory: 15-week-15-secure-mobile-development`.
 - **Verifikasi:** test statis memindai `lib/` terhadap pola secret hardcoded; grep modul dijalankan dan hasilnya hanya nama field/komentar, bukan nilai rahasia (lihat bukti).
 
 ### SEC-009 — Privasi, data minimization, log/screenshot/clipboard
