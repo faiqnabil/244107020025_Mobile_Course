@@ -36,6 +36,8 @@ dependencies:
   cupertino_icons: ^1.0.8
   dio: ^5.11.1
   flutter_secure_storage: ^11.2.0
+  # Material UI resmi Flutter; package:flutter/material.dart deprecated di Flutter 3.50+.
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:
