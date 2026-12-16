@@ -23,6 +23,6 @@
 | **Week 11** | Performance Optimization | Menunggu | [11-week-11/...](11-week-11-performance-optimization/) |
 | **Week 12** | Testing & Quality Assurance | Menunggu | [12-week-12/...](12-week-12-testing-quality-assurance/) |
 | **Week 13** | CI/CD Automation | Menunggu | [13-week-13/...](13-week-13-ci-cd-automation/) |
-| **Week 14** | Deployment & Monitoring | Menunggu | [14-week-14/...](14-week-14-deployment-monitoring/) |
-| **Week 15** | Secure Mobile Development | Menunggu | [15-week-15/...](15-week-15-secure-mobile-development/) |
+| **Week 14** | Deployment & Monitoring | Selesai | [14-week-14/...](14-week-14-deployment-monitoring/) |
+| **Week 15** | Secure Mobile Development | Selesai | [15-week-15/...](15-week-15-secure-mobile-development/) |
 | **Week 16** | Final Project Expo | Menunggu | [16-week-16/...](16-week-16-final-project-expo/) |
